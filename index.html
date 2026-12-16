@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweetwater</title>
+<meta name="claude:search" content="A landing page for Sweetwater, a small-boat sailing and fishing game on a vast freshwater sea, looking for playtesters. It shows in-game screenshots of sea stacks at dusk, fog at night and storms, explains the game's pillars and features, and links to Windows and Android downloads. Dark, sea-at-dusk look with serif titles, like a game's store page.">
+<meta name="description" content="Sweetwater: work a small boat on a freshwater sea. Fish, salvage and chart by day, and be tied up before the fog comes in. Looking for playtesters on Windows and Android.">
+<meta property="og:title" content="Sweetwater — playtesters wanted">
+<meta property="og:description" content="Work a small boat on a freshwater sea. Fish, salvage and chart by day, and be tied up before the fog comes in.">
+<meta property="og:image" content="img/dusk-stacks.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e1a1f;--deep:#0a1317;--band:#14262c;--ink:#e6ece8;--soft:#a9b9b6;--line:#2a3f45;--sail:#d0503a;--fog:#dfe6e3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:"EB Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(56px,11vw,128px);letter-spacing:.01em}
+h2{font-size:clamp(32px,4.6vw,50px)}
+h3{font-size:25px;margin-bottom:6px}
+p{margin:0 0 1em;max-width:66ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgb(10 19 23/.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+nav b{font:600 24px "EB Garamond",serif;margin-right:auto}
+nav a{text-decoration:none;color:var(--soft);font-size:15px}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+nav .go{color:var(--ink);background:var(--sail);padding:8px 14px;border-radius:6px}
+@media(max-width:640px){nav a:not(.go){display:none}}
+.hero{position:relative;min-height:min(92vh,860px);display:grid;align-items:end;background:#2c1f2c url(img/dusk-stacks.jpg) center 38%/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(14 26 31/0) 35%,rgb(14 26 31/.55) 65%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:56px;width:100%}
+.hero p.lead{font-size:clamp(19px,2.3vw,24px);max-width:34ch;color:var(--fog);text-shadow:0 1px 12px rgb(0 0 0/.5)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid var(--fog)}
+.btn.main{background:var(--sail);border-color:var(--sail)}
+.btn:hover{filter:brightness(1.12)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--fog);outline-offset:3px}
+.meta{margin-top:18px;color:var(--soft);font-size:15px}
+section{padding:88px 0}
+.band{background:var(--band)}
+.deep{background:var(--deep)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:28px}}
+.shot{border-radius:10px;overflow:hidden;box-shadow:0 18px 50px rgb(0 0 0/.4)}
+.kicker{color:var(--sail);font-weight:600;margin-bottom:10px}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
+@media(max-width:860px){.pillars{grid-template-columns:minmax(0,1fr)}}
+.pillars div{border-top:2px solid var(--sail);padding-top:16px}
+.pillars p{color:var(--soft);margin:0}
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 18px;scrollbar-width:thin}
+.gallery figure{flex:0 0 min(78vw,860px);margin:0;scroll-snap-align:center}
+.gallery figcaption{color:var(--soft);font-size:15px;margin-top:8px}
+.gnav{display:flex;gap:10px;justify-content:flex-end;margin:-56px 0 20px}@media(max-width:640px){.gnav{margin:14px 0}}
+.gnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--band);color:var(--ink);font-size:22px;cursor:pointer}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 48px;margin-top:48px}
+@media(max-width:860px){.feats{grid-template-columns:minmax(0,1fr)}}
+.feats img{background:#0a1317;border-radius:10px;margin-bottom:18px;aspect-ratio:16/9;object-fit:cover;width:100%}
+.feats p{color:var(--soft)}
+.monsters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+@media(max-width:860px){.monsters{grid-template-columns:minmax(0,1fr)}}
+.monsters img{border-radius:10px;aspect-ratio:4/3;object-fit:cover;width:100%;margin-bottom:14px}
+.monsters p{color:var(--soft);font-size:16px}
+.regions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.regions li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px}
+.small{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:40px}
+@media(max-width:860px){.small{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.small div{border-top:1px solid var(--line);padding-top:14px}
+.small b{display:block;margin-bottom:4px}
+.small span{color:var(--soft);font-size:15px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:40px 0;padding:0;list-style:none}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{background:var(--band);border-radius:10px;padding:22px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--sail);font:600 20px "EB Garamond",serif;margin-bottom:12px}
+.steps p{color:var(--soft);margin:0;font-size:16px}
+.cta{background:#0f1c21 url(img/night-fog.jpg) center 60%/cover;position:relative}
+.cta::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(10 19 23/.92) 30%,rgb(10 19 23/.35))}
+.cta .wrap{position:relative}
+footer{padding:36px 0;color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Sweetwater</b><a href="#game">The game</a><a href="#look">Screenshots</a><a href="#features">Features</a><a href="#monsters">The deep</a><a class="go" href="#playtest">Playtest</a></div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Sweetwater</h1>
+    <p class="lead">Work a small boat on a freshwater sea. Fish, salvage and chart by day, and be tied up before the fog comes in.</p>
+    <div class="btns">
+      <a class="btn main" href="#playtest">Become a playtester</a>
+      <a class="btn" href="#look">See it in motion</a>
+    </div>
+    <p class="meta">Early playtest build 0.1.61 · Windows PC and Android · Controller or touch · Made in Unity 6</p>
+  </div>
+</header>
+
+<section id="game">
+  <div class="wrap two">
+    <div>
+      <p class="kicker">What it is</p>
+      <h2>You are a working sailor, not a hero</h2>
+      <p style="margin-top:18px">Sweetwater is a third-person sailing game set on an inland sea so wide its far shore is a rumour: limestone coasts, cedar forest and cold, clear water. You are the newest hand in the last working harbour, sailing a 14-foot dinghy out to the fishing grounds and back again before dark.</p>
+      <p>Long ago an order called the Keepers built lighthouses that burn a pale flame called glassfire. When the lights went out one by one, the fog came in behind them. The fog is not weather. It holds false lights, voices and large slow shapes, and nothing in it can be fought. It can only be outsailed, or kept off with light.</p>
+      <p>The pleasure is in reading the wind, making a plan and getting home with a full hold. There is no combat.</p>
+    </div>
+    <div class="shot"><img src="img/stacks-day.jpg" alt="The dinghy under sail among tall limestone sea stacks topped with pines" loading="lazy" width="1920" height="1080"></div>
+  </div>
+  <div class="wrap pillars">
+    <div><h3>The wind is the game</h3><p>Every trip is a routing puzzle set by the wind. Your sailing, not your boat's stats, decides how far you get in a day.</p></div>
+    <div><h3>Every day is a bet</h3><p>Further out means a better haul and a tighter run home. You choose your own risk each morning.</p></div>
+    <div><h3>Calm surface, strange deep</h3><p>Daylight is warm and unhurried. Fog and night are unsettling, and the story lives in wrecks and lighthouse logs.</p></div>
+  </div>
+</section>
+
+<section id="look" class="deep">
+  <div class="wrap">
+    <p class="kicker">Screenshots</p>
+    <h2>Straight from the game</h2>
+    <p style="margin-top:14px;color:var(--soft)">Taken in the current build with its photo mode. Swipe or use the arrows.</p>
+    <div class="gnav"><button id="prev" aria-label="Previous screenshot">‹</button><button id="next" aria-label="Next screenshot">›</button></div>
+  </div>
+  <div class="gallery" id="gallery" tabindex="0" aria-label="Screenshots"></div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <p class="kicker">Features</p>
+    <h2>What's in the build today</h2>
+    <div class="feats" id="feats"></div>
+    <h3 style="margin-top:64px">Places to sail</h3>
+    <ul class="regions">
+      <li>Alderwake, the home harbour</li><li>The Shoals</li><li>The Narrows and Weirgate</li><li>The Stacks</li><li>The reed-marsh</li><li>Open Water</li><li>Firstlight</li><li>The cays</li><li>A braided fjord</li><li>Two sea caverns</li>
+    </ul>
+    <div class="small" id="small"></div>
+  </div>
+</section>
+
+<section id="monsters" class="band">
+  <div class="wrap">
+    <p class="kicker">The deep</p>
+    <h2>Things you cannot fight</h2>
+    <p style="margin-top:14px;color:var(--soft)">There are no weapons on a fishing boat. When something comes up out of the water, your choices are light, distance and seamanship.</p>
+    <div class="monsters" id="mons"></div>
+  </div>
+</section>
+
+<section id="playtest" class="cta">
+  <div class="wrap">
+    <p class="kicker">Playtesters wanted</p>
+    <h2>Help shape Sweetwater</h2>
+    <p style="margin-top:18px;max-width:52ch">The game is early and being built fast, with new builds most weeks. What helps most right now is fresh eyes on the first hour: where you got lost, what felt good on the water, and what broke.</p>
+    <ol class="steps">
+      <li><h3>Download a build</h3><p>Windows: unzip and run Sweetwater.exe; a controller is best, mouse and keyboard work. Android: install the APK (allow installs from this source). Built first for the Galaxy Z Fold and Pixel phones.</p></li>
+      <li><h3>Play your first days</h3><p>Leave harbour, light the buoys, land a fish and sell it, then stay out past dusk if you dare. Headphones are recommended.</p></li>
+      <li><h3>Tell us what happened</h3><p>Open an issue on GitHub with what you did, what you expected and a screenshot if you can, or message Adam on Discord.</p></li>
+    </ol>
+    <div class="btns">
+      <a class="btn main" href="https://github.com/clockwerks77/sweetwater-game/releases/latest">Download the latest build</a>
+      <a class="btn" href="https://github.com/clockwerks77/sweetwater-game/issues/new">Report a bug or idea</a>
+    </div>
+    <p class="meta">Free to play while in development. Saves may not carry across early builds.</p>
+  </div>
+</section>
+
+<footer><div class="wrap">Sweetwater is made by Adam in Unity 6. All screenshots are from the game as it stands; nothing here is a mock-up.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shots=[
+['dusk-stacks','Dusk in The Stacks'],['alderwake-day','Leaving Alderwake on a fair morning'],['sunset-harbour','Sunset from the harbour mouth'],
+['alderwake-dusk','Alderwake as the lamps come on'],['sea-fog','Sea fog among the stacks, and a light where no light should be'],
+['night-fog','Moonlit fog: the deck lamp is all you have'],['storm-oars','Rowing home through a thunderstorm'],['relit-light','A lighthouse relit, its beam pushing the fog back']];
+document.getElementById('gallery').innerHTML=shots.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy" width="1920" height="1080"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+const feats=[
+['helm','Real sailing, three ways to play','Trim the sheet, tack through the wind, reef before the gust arrives. Touch keeps the sail in steps and never capsizes; Controller is the whole of the seamanship, with hull damage, capsizes and an anchor that only holds in the right depth.'],
+['ledger','Fish, salvage and chart','Nothing is marked until you find it. Learn the grounds from townsfolk and from the water itself, fight fish on the handline, and lower a grapnel over wrecks. Fifty-four species, each drawn in ink in your catch ledger the first time you land one.'],
+['relit-light','Relight the lighthouses','Carry glassfire back out to the dark towers. When a light catches, its beam flares and the fog is driven back in a ring, and the harbour sailors add a verse to their morning shanty.'],
+['lamplighter','A harbour that lives by the light','At dusk the lamplighter does his rounds, windows glow and chimneys smoke. The townsfolk of Alderwake have work for you, and stories about what was lost out there.'],
+['heron','Birds that know the water','Every region has its own birds: gulls, terns, loons, cormorants, ospreys, ravens and a heron. Watch where they gather; they give away fishing grounds you haven\'t found yet.'],
+['lost-ship','Secrets in the wrecks','Read the name-boards of fourteen lost ships in The Shoals, find the marks the smugglers cut in the rock of The Stacks, and piece together what happened to the Keepers.']];
+document.getElementById('feats').innerHTML=feats.map(([f,t,p])=>`<div><img src="img/${f}.jpg" alt="" loading="lazy"${f==='ledger'||f==='helm'?' style="object-fit:contain"':''}><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('');
+const small=[['Weather with a moon','The moon\'s phases drive the weather. Squalls cross the water and you can see them coming.'],['Photo mode','Freeze the world anywhere, fly the camera around and save a picture.'],['Kind to your ears','Everything fades in and out gently, with a limiter so nothing gets too loud.'],['Comfort options','Controller rumble, interface size, sound captions and a battery saver for phones.']];
+document.getElementById('small').innerHTML=small.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+const mons=[['spire-breaker','The Spire-Breaker','In The Stacks it bursts up out of the sea beside you, roars, and slams back down. Keep your distance from the chain.'],['pale-maw','The Pale Maw','In The Shoals you see its lure lamps first. Then the water boils white beside you. Hold your lantern on it and its lights falter.'],['bog-witch','The Bog Witch','In the reed-marsh she rises ahead of your beam and lunges. Light the lamp, or row clear.']];
+document.getElementById("mons").innerHTML=mons.map(([f,t,p])=>`<div><img src="img/${f}.jpg" alt="${esc(t)} in the game" loading="lazy"><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('');
+const g=document.getElementById('gallery');
+const step=d=>{const f=g.querySelector('figure');g.scrollBy({left:d*(f.offsetWidth+16),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+g.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+}
+</script>
+</body>
+</html>
