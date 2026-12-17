@@ -44,6 +44,11 @@ nav .go{color:var(--ink);background:var(--sail);padding:8px 14px;border-radius:6
 .btn:hover{filter:brightness(1.12)}
 .btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--fog);outline-offset:3px}
 .meta{margin-top:18px;color:var(--soft);font-size:15px}
+.motion{padding:0 0 72px;margin-top:-1px}
+.motion .clip{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 18px 50px rgb(0 0 0/.45);background:#0a1317;aspect-ratio:16/9}
+.motion video{display:block;width:100%;height:100%;object-fit:cover}
+.motion figcaption{color:var(--soft);font-size:15px;margin-top:10px}
+.motion button{position:absolute;right:12px;bottom:12px;min-width:48px;height:40px;padding:0 14px;border-radius:999px;border:1px solid rgb(223 230 227/.5);background:rgb(10 19 23/.7);color:var(--ink);font:600 14px "Source Sans 3",sans-serif;cursor:pointer}
 section{padding:88px 0}
 .band{background:var(--band)}
 .deep{background:var(--deep)}
@@ -95,11 +100,25 @@ footer{padding:36px 0;color:var(--soft);font-size:15px;border-top:1px solid var(
     <p class="lead">Work a small boat on a freshwater sea. Fish, salvage and chart by day, and be tied up before the fog comes in.</p>
     <div class="btns">
       <a class="btn main" href="#playtest">Become a playtester</a>
-      <a class="btn" href="#look">See it in motion</a>
+      <a class="btn" href="#motion">See it in motion</a>
     </div>
     <p class="meta">Early playtest build 0.1.61 · Windows PC and Android · Controller or touch · Made in Unity 6 with AI tools (<a href="#made">how</a>)</p>
   </div>
 </header>
+
+<section id="motion" class="motion" aria-label="Gameplay clip">
+  <div class="wrap">
+    <figure style="margin:0">
+      <div class="clip">
+        <video id="clip" muted loop playsinline preload="metadata" poster="video/sweetwater-loop-poster.jpg" width="1280" height="720" aria-label="A 42-second silent loop of play: rowing out of harbour in the rain, gulls over the water, an osprey, a heron, a lighthouse beam at night, the Pale Maw surfacing, and a relit light clearing the fog">
+          <source src="video/sweetwater-loop.mp4" type="video/mp4">
+        </video>
+        <button id="clipToggle" type="button" aria-pressed="false">Pause</button>
+      </div>
+      <figcaption>Recorded in the current build, no sound. Some test labels from our capture tools show in a few shots.</figcaption>
+    </figure>
+  </div>
+</section>
 
 <section id="game">
   <div class="wrap two">
@@ -211,6 +230,13 @@ const step=d=>{const f=g.querySelector('figure');g.scrollBy({left:d*(f.offsetWid
 document.getElementById('prev').addEventListener('click',()=>step(-1));
 document.getElementById('next').addEventListener('click',()=>step(1));
 g.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+}
+{
+const v=document.getElementById('clip'),b=document.getElementById('clipToggle');
+const set=p=>{b.textContent=p?'Play':'Pause';b.setAttribute('aria-pressed',String(p))};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce){v.autoplay=true;v.play().catch(()=>set(true))}else set(true);
+b.addEventListener('click',()=>{if(v.paused){v.play();set(false)}else{v.pause();set(true)}});
 }
 </script>
 <script data-goatcounter="https://clockwerks.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
